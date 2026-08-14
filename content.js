@@ -11,18 +11,20 @@ const isDistracting = distractingSites.some((site) =>
 );
 
 if (isDistracting) {
-  const maxTime = 10;
-
   const storageKey = currentHostname;
 
   setInterval(() => {
-    chrome.storage.local.get([storageKey], (result) => {
+    chrome.storage.local.get([storageKey, "customTimeLimit"], (result) => {
       let timeSpent = result[storageKey] || 0;
+
+      const limitMinutes = result.customTimeLimit || 1;
+      const timeLimitSeconds = limitMinutes * 60;
+
       timeSpent += 1;
 
       chrome.storage.local.set({ [storageKey]: timeSpent });
 
-      if (timeSpent >= maxTime) {
+      if (timeSpent >= timeLimitSeconds) {
         document.body.innerHTML = `
                     <div 
                     style="display: flex; 

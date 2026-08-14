@@ -4,6 +4,9 @@
   "version": "1.0",
   "description": "Kicks me off distracting sites when my time is up.",
   "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
