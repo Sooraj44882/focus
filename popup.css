@@ -87,3 +87,26 @@ h2 { font-size: 18px; margin-bottom: 14px; font-weight: 600; }
 .stat-time { 
   color: #d1d1d6; 
 }
+
+
+.timer-item {
+  padding: 8px 0;
+  border-bottom: 1px solid #2c2c2e;
+}
+.timer-item:last-child { border-bottom: none; }
+
+.timer-content { display: flex; align-items: center; }
+
+.timer-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  margin-right: 12px;
+}
+
+.timer-domain { font-size: 14px; margin-bottom: 4px; }
+.timer-time-left { font-size: 12px; color: #8e8e93; }

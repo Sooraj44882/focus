@@ -3,7 +3,7 @@
   "name": "Focus",
   "version": "1.0",
   "description": "Kicks me off distracting sites when my time is up.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "favicon"],
   "action": {
     "default_popup": "popup.html"
   },

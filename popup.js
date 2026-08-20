@@ -28,6 +28,8 @@ function formatTime(seconds) {
 const colors = ['#00c7a5', '#3882ff', '#7857ff', '#ff9f0a', '#ff453a'];
 
 chrome.storage.local.get(null, (data) => {
+  const limitMinutes = data.customTimeLimit || 1;
+  const limitSeconds = limitMinutes * 60;
   let totalSeconds = 0;
   let sites = [];
 
@@ -44,25 +46,42 @@ chrome.storage.local.get(null, (data) => {
   const bar = document.getElementById('bar');
   const statsList = document.getElementById('statsList');
 
+const timersList = document.getElementById('timersList');
   if (sites.length === 0) {
-    statsList.innerHTML = '<div class="stat-row" style="color: #8e8e93;">No browsing data yet</div>';
+    statsList.innerHTML = '<div class="stat-row" style="color: #8e8e93;">No data yet</div>';
+    timersList.innerHTML = '<div class="stat-row" style="color: #8e8e93;">No active timers</div>';
     return;
   }
 
-  sites.forEach((site, i) => {
-    const color = colors[i % colors.length];
-    const widthPercent = (site.time / totalSeconds) * 100;
+function getFaviconUrl(domain) {
+  const url = new URL(chrome.runtime.getURL("/_favicon/"));
+  url.searchParams.set("pageUrl", `https://${domain}`);
+  url.searchParams.set("size", "32");
+  return url.toString();
+}
 
-    const segment = document.createElement('div');
-    segment.style.width = `${widthPercent}%`;
-    segment.style.backgroundColor = color;
-    bar.appendChild(segment);
+sites.forEach((site, i) => {
+  const color = colors[i % colors.length];
+  const widthPercent = (site.time / totalSeconds) * 100;
 
-    statsList.innerHTML += `
-      <div class="stat-row">
-        <div><span class="dot" style="background:${color}"></span>${site.domain}</div>
-        <div class="stat-time">${formatTime(site.time)}</div>
+  const segment = document.createElement('div');
+  segment.style.width = `${widthPercent}%`;
+  segment.style.backgroundColor = color;
+  bar.appendChild(segment);
+
+  const timeLeft = Math.max(0, limitSeconds - site.time);
+    timersList.innerHTML += `
+      <div class="stat-row timer-item">
+        <div class="timer-content">
+          <div class="timer-icon" style="background:${color}33;">
+            <img src="${getFaviconUrl(site.domain)}" style="width: 16px; height: 16px; border-radius: 4px;">
+          </div>
+          <div>
+            <div class="timer-domain">${site.domain}</div>
+            <div class="timer-time-left">${formatTime(timeLeft)} left / ${limitMinutes} m</div>
+          </div>
+        </div>
       </div>
     `;
-  });
+});
 });
