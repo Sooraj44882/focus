@@ -7,21 +7,23 @@
 <body>
 <h2>Digital Wellbeing</h2>
 
-<h2>App timers</h2>
-<div class="card" id="timersList" style="padding: 16px;"></div>
-
 <div class="card" style="padding: 16px;">
   <div class="total-time" id="totalTime">0 m</div>
   <div class="bar" id="bar"></div>
   <div id="statsList"></div>
 </div>
 
-<h2 class="settings-title">Settings</h2>
-<div class="card row settings-card">
-  <label for="timeLimit" class="settings-label">Limit per site (mins)</label>
+<h2>App timers</h2>
+<p class="sub">Set a specific time limit for each website.</p>
+
+<div class="card" style="padding: 16px;">
+
+<div id="timersList" style="margin-bottom: 12px;"></div>
+  
   <div class="settings-input-group">
-    <input type="number" id="timeLimit" min="1" class="settings-input">
-    <button id="saveBtn" class="settings-btn">Save</button>
+    <input type="text" id="newSiteInput" class="settings-input" style="flex: 2; text-align: left;" placeholder="e.g. reddit.com">
+    <input type="number" id="newLimitInput" class="settings-input" style="flex: 1; text-align: center;" placeholder="Mins" min="1">
+    <button id="addSiteBtn" class="settings-btn" >Add</button>
   </div>
 </div>
 
