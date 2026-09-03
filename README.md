@@ -6,6 +6,9 @@ At first, my solution was just to write a super basic script to block those webs
 
 In future i am thinking to add more feature.
 
+## Download link for firefox
+https://addons.mozilla.org/en-US/firefox/addon/digital-wellbeing/
+
 
 ## Features
 
@@ -25,11 +28,7 @@ In future i am thinking to add more feature.
 
 ![alt text](<Screenshot 2026-08-20 214552.png>)
 
-## How to install it
-
-Since this is my personal project and i donot have licence, it isn't in the Chrome Web Store.
-
- Here is how to load it on your browser in 30 seconds:
+## How to install it locally 
 
 1. Download the zip to your computer. and unzip the file.
 ![alt text](<Screenshot 2026-08-20 213631.png>)
